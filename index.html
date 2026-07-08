@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunflower Clinic</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+        }
+
+        /* التصميم الافتراضي: الوضع المضيء الفخم */
+        body {
+            font-family: 'Amiri', 'Cairo', serif;
+            background: linear-gradient(135deg, #fffcf7 0%, #fbf3e6 100%);
+            color: #2b231e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* زر تبديل المود العائم والأنيق */
+        .theme-toggle-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #be9252;
+            color: #ffffff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(190, 146, 82, 0.2);
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+            margin: auto;
+        }
+
+        .logo-area {
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(190, 146, 82, 0.2);
+            border: 3px solid #be9252;
+        }
+
+        /* عنوان الشعار بخط Cinzel العالمي الفخم للإنكليزية */
+        .clinic-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: #2b231e;
+            margin-top: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* العنوان الفرعي بخط Cinzel مع زيادة التباعد بين الحروف لإعطاء طابع براندات الـ Luxury */
+        .clinic-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: #be9252;
+            margin-top: 8px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .description-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(190, 146, 82, 0.15);
+            border: 1px solid rgba(223, 178, 87, 0.3);
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        /* تنسيق النصوص العربية الفخمة في الكارت */
+        .description-card p {
+            font-size: 1.45rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .description-card .highlight {
+            font-family: 'Cinzel', 'Cairo', serif;
+            color: #cf8a99;
+            font-weight: 700;
+            font-size: 1.55rem;
+            letter-spacing: 1px;
+        }
+
+        .quote-text {
+            font-size: 1.35rem;
+            color: #6e5d53;
+            font-style: italic;
+            margin-top: 25px;
+            border-top: 1px dashed rgba(223, 178, 87, 0.3);
+            padding-top: 20px;
+        }
+
+        footer {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 20px;
+            border-top: 1px solid rgba(223, 178, 87, 0.3);
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            color: #6e5d53;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Cairo', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        .btn-phone {
+            background-color: #cf8a99;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+
+        .btn-location {
+            background-color: #be9252;
+        }
+
+        /* ===================================================
+           تنسيقات الوضع المظلم الفخم 
+           =================================================== */
+        body.dark-mode {
+            background: linear-gradient(135deg, #120e0b 0%, #1c1712 100%);
+            color: #f5ede6;
+        }
+        body.dark-mode .theme-toggle-btn {
+            background: #f5ede6;
+            color: #120e0b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        body.dark-mode .clinic-title {
+            color: #f5ede6;
+        }
+        body.dark-mode .clinic-subtitle, body.dark-mode .logo-img {
+            color: #dfb257;
+            border-color: #dfb257;
+        }
+        body.dark-mode .description-card {
+            background: rgba(36, 30, 26, 0.85);
+            border-color: rgba(190, 146, 82, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        body.dark-mode .description-card .highlight {
+            color: #e5a4b1;
+        }
+        body.dark-mode .quote-text, body.dark-mode .footer-title {
+            color: #bdafa6;
+            border-color: rgba(190, 146, 82, 0.4);
+        }
+        body.dark-mode footer {
+            background: rgba(28, 23, 18, 0.98);
+            border-color: rgba(190, 146, 82, 0.4);
+        }
+        body.dark-mode .btn-phone {
+            background-color: #e5a4b1;
+            color: #120e0b;
+        }
+        body.dark-mode .btn-location {
+            background-color: #dfb257;
+            color: #120e0b;
+        }
+
+        @media (max-width: 580px) {
+            .clinic-title { font-size: 2.2rem; }
+            .logo-img { width: 140px; height: 140px; }
+            .description-card { padding: 35px 20px; }
+            .description-card p { font-size: 1.3rem; }
+            .description-card .highlight { font-size: 1.4rem; }
+            .quote-text { font-size: 1.2rem; }
+            .contact-buttons { flex-direction: column; width: 100%; max-width: 280px; margin: 0 auto; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle-btn" onclick="toggleTheme()">
+        <i class="fa-regular fa-moon" id="themeIcon"></i>
+    </button>
+
+    <div class="container">
+        <div class="logo-area">
+            <img src="logo.png" alt="Sunflower Clinic Logo" class="logo-img">
+            <h1 class="clinic-title">Sunflower Clinic</h1>
+            <p class="clinic-subtitle">BEAUTY <i class="fa-solid fa-seedling"></i> CLINIC</p>
+        </div>
+
+        <div class="description-card">
+            <p>حيث يزدهرُ جمالكِ الطبيعي كزهرةِ الشمس.</p>
+            
+            <p>في <span class="highlight">Sunflower Clinic</span>، نبتكرُ مفاهيمَ جديدةً للعنايةِ المتكاملة والجمال الاحترافي، تحت إشرافِ أفضلِ الأطباء، وبأحدثِ الأجهزةِ والتقنياتِ العالمية التي تمنحُ بشرتكِ النضارةَ والرعايةَ الفاخرة التي تستحقها.</p>
+            
+            <div class="quote-text">"لأنكِ زهرة، مكانكِ حيث يكتمل الازدهار"</div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-title">تواصلوا معنا لحجز مواعيدكم واستشاراتكم</p>
+        <div class="contact-buttons">
+            <a href="tel:07712157891" class="btn btn-phone">
+                <i class="fa-solid fa-phone-flip"></i> إتصال مباشر
+            </a>
+            <a href="https://wa.me/9647712157891" target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> واتساب
+            </a>
+            <a href="Https://www.google.com/maps?q=33.367317,44.280071&g_ep=Eg1tbF8yMDI2MDYyOV8wIOC7DCoASAJQAg%3D%3D" target="_top" class="btn btn-location">
+                <i class="fa-solid fa-location-dot"></i> موقع المركز
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            var body = document.body;
+            var icon = document.getElementById('themeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fa-regular fa-sun';
+            } else {
+                icon.className = 'fa-regular fa-moon';
+            }
+        }
+    </script>
+</body>
+</html>
